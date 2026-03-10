@@ -1,0 +1,13 @@
+services:
+  finance:
+    build: .
+    container_name: funkyboy-finance
+    restart: "no"
+    env_file: .env
+    volumes:
+      - ./finance.json:/app/finance.json
+
+networks:
+  default:
+    name: funkyboy-llm-net
+    external: true
